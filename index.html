@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cổng Thông Tin Cố Vấn Học Tập — Lớp 26CDTHPM01_CS2</title>
+  <link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#020B1A',
+              900: '#051530',
+              800: '#0A224A',
+            },
+            brand: {
+              blue: '#026BEE',
+              deep: '#0440B9',
+              cyan: '#11C5FB',
+              sky: '#47D4FA',
+              silver: '#DCE3EC',
+              bg: '#F4F7FB',
+            }
+          },
+          boxShadow: {
+            'neon': '0 0 22px rgba(17, 197, 251, 0.32)',
+            'neon-sm': '0 0 12px rgba(71, 212, 250, 0.25)',
+            'card': '0 10px 30px -5px rgba(2, 11, 26, 0.06), 0 4px 12px -2px rgba(2, 107, 238, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Hiệu ứng lưới công nghệ & hạt ánh sáng cho nền Navy #020B1A */
+    .tech-grid-bg {
+      background-color: #020B1A;
+      background-image:
+        radial-gradient(circle at 82% 18%, rgba(17, 197, 251, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(2, 107, 238, 0.28) 0%, transparent 50%),
+        linear-gradient(rgba(71, 212, 250, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71, 212, 250, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+    }
+
+    .glass-dark {
+      background: rgba(5, 21, 48, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(71, 212, 250, 0.25);
+    }
+
+    .glow-border {
+      border: 1px solid rgba(71, 212, 250, 0.45);
+      box-shadow: 0 0 18px rgba(17, 197, 251, 0.14);
+    }
+
+    /* Thanh cuộn tùy chỉnh */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4F7FB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #026BEE;
+    }
+
+    /* Animation chấm sáng */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+    .live-dot {
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-navy-950 antialiased selection:bg-brand-cyan selection:text-navy-950">
+
+  <!-- ==================== 1. HEADER / THANH ĐIỀU HƯỚNG CỐ ĐỊNH ==================== -->
+  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-brand-sky/20 text-white">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Logo & Tên cổng -->
+      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-navy-900 border border-brand-cyan/40 p-1.5 flex items-center justify-center shadow-neon-sm group-hover:border-brand-cyan transition shrink-0">
+          <img
+            src="https://lh3.googleusercontent.com/d/1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U"
+            onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U&sz=w400';"
+            alt="Logo Cố vấn học tập"
+            class="w-full h-full object-contain"
+          />
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-extrabold text-xs sm:text-sm md:text-base tracking-wide text-white truncate">CỔNG THÔNG TIN CỐ VẤN HỌC TẬP</span>
+            <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-cyan/15 text-brand-sky border border-brand-sky/30 shrink-0">26CDTHPM01_CS2</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-brand-silver/80 truncate">Khoa Công nghệ thông tin • Lớp 26CDTHPM01_CS2</p>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-brand-silver shrink-0">
+        <a href="#tien-ich" class="px-3.5 py-2 rounded-xl hover:text-brand-sky hover:bg-white/5 transition">Tiện ích sinh viên</a>
+        <a href="#luu-do" class="px-3.5 py-2 rounded-xl hover:text-brand-sky hover:bg-white/5 transition">Lưu đồ đào tạo</a>
+        <a href="#gio-hoc" class="px-3.5 py-2 rounded-xl hover:text-brand-sky hover:bg-white/5 transition">Giờ học</a>
+      </nav>
+
+      <!-- Nút Liên hệ giảng viên + Mobile Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          onclick="openContactModal()"
+          class="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-brand-blue to-brand-deep hover:from-brand-cyan hover:to-brand-blue text-white hover:text-navy-950 font-bold text-xs sm:text-sm shadow-neon-sm transition cursor-pointer"
+        >
+          <span class="w-2 h-2 rounded-full bg-brand-sky live-dot"></span>
+          <span class="hidden xs:inline sm:inline">Liên hệ giảng viên</span>
+          <span class="sm:hidden">Liên hệ GV</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Mở menu điều hướng"
+          class="lg:hidden p-2 sm:p-2.5 rounded-xl bg-white/5 border border-white/10 text-brand-silver hover:text-white hover:border-brand-sky/40 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-900 border-t border-brand-sky/20 px-4 py-3 space-y-1.5">
+      <a href="#tien-ich" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-brand-silver hover:bg-white/5 hover:text-brand-sky">🚀 Họp trực tuyến, Nộp hồ sơ, Quy định & Danh sách lớp</a>
+      <a href="#luu-do" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-brand-silver hover:bg-white/5 hover:text-brand-sky">🗺️ Lưu đồ đào tạo Khóa 26CDTHPM</a>
+      <a href="#gio-hoc" onclick="toggleMobileMenu()" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-brand-silver hover:bg-white/5 hover:text-brand-sky">⏰ Thời gian học tập</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO BANNER CÔNG NGHỆ ==================== -->
+  <section id="top" class="relative tech-grid-bg text-white overflow-hidden">
+    <!-- Ảnh bìa nền mờ tạo chiều sâu -->
+    <div class="absolute inset-0 opacity-20 pointer-events-none">
+      <img
+        src="https://lh3.googleusercontent.com/d/1tHbUWAnYm8ANqMM57FUditLvDJ9h3auA"
+        onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1tHbUWAnYm8ANqMM57FUditLvDJ9h3auA&sz=w1600';"
+        alt=""
+        class="w-full h-full object-cover"
+      />
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/60 via-navy-950/75 to-navy-950 pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-14 lg:py-16">
+      <div class="max-w-3xl space-y-4 sm:space-y-5">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full glass-dark text-[11px] sm:text-sm font-semibold text-brand-sky">
+          <span class="w-2 h-2 rounded-full bg-brand-cyan live-dot shrink-0"></span>
+          <span>KHOA CÔNG NGHỆ THÔNG TIN • LỚP 26CDTHPM01_CS2</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl leading-tight tracking-tight">
+          Cổng Thông Tin <br class="hidden sm:inline" />
+          <span class="bg-gradient-to-r from-white via-brand-sky to-brand-cyan bg-clip-text text-transparent">
+            Cố Vấn Học Tập
+          </span>
+        </h1>
+
+        <p class="text-brand-silver text-xs sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+          Kênh tra cứu lưu đồ đào tạo, thời gian học tập, quy định sinh viên và danh sách lớp dành cho tập thể
+          <strong class="text-white font-semibold">Lớp 26CDTHPM01_CS2 — Khoa Công nghệ thông tin</strong>.
+        </p>
+
+        <!-- Nút điều hướng nhanh -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
+          <a href="#tien-ich" class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl bg-brand-blue hover:bg-brand-deep text-white font-bold text-xs sm:text-sm shadow-neon transition">
+            <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span>Tiện ích sinh viên</span>
+          </a>
+          <a href="#luu-do" class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl glass-dark hover:border-brand-cyan text-white font-bold text-xs sm:text-sm transition">
+            <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+            <span>Lưu đồ 26CDTHPM</span>
+          </a>
+          <a href="#gio-hoc" class="inline-flex items-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-2xl glass-dark hover:border-brand-cyan text-white font-bold text-xs sm:text-sm transition">
+            <svg class="w-4 h-4 text-brand-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Xem giờ học</span>
+          </a>
+        </div>
+
+        <!-- Thống kê nhanh -->
+        <div class="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-2 max-w-xl">
+          <div class="glass-dark rounded-2xl p-3 sm:p-3.5">
+            <div class="text-[11px] sm:text-xs text-brand-silver/80">Lớp chính khóa</div>
+            <div class="font-display font-extrabold text-sm sm:text-base text-brand-sky mt-0.5 truncate">26CDTHPM01_CS2</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-3 sm:p-3.5">
+            <div class="text-[11px] sm:text-xs text-brand-silver/80">Mã ngành CĐ</div>
+            <div class="font-display font-extrabold text-sm sm:text-base text-white mt-0.5">6480202</div>
+          </div>
+          <div class="glass-dark rounded-2xl p-3 sm:p-3.5">
+            <div class="text-[11px] sm:text-xs text-brand-silver/80">Tổng chương trình</div>
+            <div class="font-display font-extrabold text-sm sm:text-base text-brand-cyan mt-0.5">5 HK • 87 TC</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-14 space-y-10 sm:space-y-14">
+
+    <!-- ==================== MỤC 1: CỤM 4 TIỆN ÍCH CHÍNH (GOM TRÊN CÙNG 1 HÀNG TRÊN DESKTOP) ==================== -->
+    <section id="tien-ich" class="scroll-mt-24">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 xl:gap-5 items-stretch">
+
+        <!-- 1. Thẻ Họp trực tuyến lớp -->
+        <a
+          href="https://meet.google.com/meet/dvv-jhur-jjh"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group h-full bg-white rounded-3xl p-5 xl:p-6 shadow-card border border-slate-200/80 hover:border-brand-blue hover:shadow-neon-sm transition flex flex-col"
+        >
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-blue/10 border border-brand-blue/20 text-brand-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 live-dot"></span>
+              Google Meet
+            </span>
+          </div>
+
+          <h3 class="font-display font-extrabold text-base xl:text-[17px] leading-snug text-navy-950 group-hover:text-brand-blue transition">
+            Họp Trực Tuyến Lớp
+          </h3>
+          <p class="text-xs xl:text-[13px] text-slate-500 mt-1.5 leading-relaxed">
+            Tham gia phòng họp sinh hoạt lớp và tư vấn học tập trực tuyến cùng Cố vấn học tập.
+          </p>
+
+          <div class="mt-auto pt-4">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-blue">
+              <span>Vào phòng họp ngay</span>
+              <svg class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2. Thẻ Nộp Hồ Sơ -->
+        <a
+          href="https://drive.google.com/drive/folders/1jSo3GZnW7b0DtQXpZyYJ2RHSpwWORxWc?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group h-full bg-white rounded-3xl p-5 xl:p-6 shadow-card border border-slate-200/80 hover:border-brand-blue hover:shadow-neon-sm transition flex flex-col"
+        >
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/30 text-brand-deep flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+              <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+              Biểu mẫu & Hồ sơ
+            </span>
+          </div>
+
+          <h3 class="font-display font-extrabold text-base xl:text-[17px] leading-snug text-navy-950 group-hover:text-brand-blue transition">
+            Nộp Hồ Sơ
+          </h3>
+          <p class="text-xs xl:text-[13px] text-slate-500 mt-1.5 leading-relaxed">
+            Nộp hồ sơ, đơn từ và các giấy tờ minh chứng trực tuyến theo hướng dẫn của lớp.
+          </p>
+
+          <div class="mt-auto pt-4">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-blue">
+              <span>Nộp hồ sơ ngay</span>
+              <svg class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. Thẻ Các Quy Định Liên Quan Đến Sinh Viên (NỔI BẬT) -->
+        <a
+          href="https://drive.google.com/drive/folders/1jhvkUTOcEBCa_IPP4Il6yDPbtVnYN4o0?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group relative overflow-hidden h-full bg-gradient-to-br from-navy-950 via-navy-900 to-brand-deep text-white rounded-3xl p-5 xl:p-6 shadow-neon border-2 border-brand-cyan/70 hover:border-brand-sky lg:hover:-translate-y-0.5 transition flex flex-col"
+        >
+          <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-brand-cyan/25 blur-2xl pointer-events-none"></div>
+
+          <div class="relative flex items-center justify-between gap-2 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-cyan text-navy-950 flex items-center justify-center shrink-0 shadow-neon-sm group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-brand-cyan/20 text-brand-sky border border-brand-sky/40 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-brand-sky live-dot"></span>
+              Quan trọng
+            </span>
+          </div>
+
+          <h3 class="relative font-display font-extrabold text-base xl:text-[17px] leading-snug text-white group-hover:text-brand-sky transition">
+            Các Quy Định Liên Quan Đến Sinh Viên
+          </h3>
+          <p class="relative text-xs xl:text-[13px] text-brand-silver mt-1.5 leading-relaxed">
+            Tra cứu văn bản quy chế đào tạo, quy định học vụ và các biểu mẫu dành cho sinh viên.
+          </p>
+
+          <div class="relative mt-auto pt-4">
+            <div class="pt-3 border-t border-white/15 flex items-center justify-between text-xs font-extrabold text-brand-sky">
+              <span>Xem quy định ngay</span>
+              <svg class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. Thẻ Xem Danh Sách Lớp -->
+        <button
+          type="button"
+          onclick="openClassListModal()"
+          class="text-left group h-full bg-white rounded-3xl p-5 xl:p-6 shadow-card border border-slate-200/80 hover:border-brand-blue hover:shadow-neon-sm transition flex flex-col cursor-pointer"
+        >
+          <div class="w-full flex items-center justify-between gap-2 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-brand-blue/10 border border-brand-blue/20 text-brand-blue flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200 shrink-0">
+              12 Sinh viên
+            </span>
+          </div>
+
+          <h3 class="font-display font-extrabold text-base xl:text-[17px] leading-snug text-navy-950 group-hover:text-brand-blue transition">
+            Xem Danh Sách Lớp
+          </h3>
+          <p class="text-xs xl:text-[13px] text-slate-500 mt-1.5 leading-relaxed">
+            Tra cứu nhanh MSSV và họ tên đầy đủ của các thành viên lớp <strong class="text-navy-950">26CDTHPM01_CS2</strong>.
+          </p>
+
+          <div class="w-full mt-auto pt-4">
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-brand-blue">
+              <span>Mở danh sách lớp</span>
+              <svg class="w-4 h-4 shrink-0 group-hover:translate-x-1 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </div>
+          </div>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ==================== MỤC 2: LƯU ĐỒ ĐÀO TẠO KHÓA 26CDTHPM ==================== -->
+    <section id="luu-do" class="scroll-mt-24">
+      <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden">
+        <!-- Header & Tabs -->
+        <div class="p-5 sm:p-8 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="flex items-start sm:items-center gap-3.5 sm:gap-4">
+            <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-brand-cyan/15 border border-brand-cyan/30 p-2 flex items-center justify-center shrink-0">
+              <img
+                src="https://lh3.googleusercontent.com/d/14CZonkeHUGnQA_E5YjgTN-1W5d_k_0Xw"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=14CZonkeHUGnQA_E5YjgTN-1W5d_k_0Xw&sz=w400';"
+                alt="Lưu đồ đào tạo"
+                class="w-full h-full object-contain"
+              />
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-display font-extrabold text-lg sm:text-2xl text-navy-950">Lưu Đồ Đào Tạo Khóa 26CDTHPM</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-navy-950 text-brand-sky">Mã ngành: 6480202</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                Ngành <strong class="text-navy-950">Công nghệ thông tin (Ứng dụng phần mềm)</strong> • Trình độ Cao đẳng • Lộ trình 5 Học kỳ (87 Tín chỉ)
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab Switcher -->
+          <div class="grid grid-cols-2 sm:inline-flex p-1.5 rounded-2xl bg-brand-bg border border-slate-200 w-full sm:w-auto">
+            <button
+              id="btn-tab-flow-interactive"
+              onclick="switchFlowTab('interactive')"
+              class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-blue text-white shadow-sm transition cursor-pointer text-center"
+            >
+              Lộ trình 5 Học kỳ
+            </button>
+            <button
+              id="btn-tab-flow-image"
+              onclick="switchFlowTab('image')"
+              class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-950 transition cursor-pointer text-center"
+            >
+              Ảnh Lưu đồ gốc
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: LỘ TRÌNH 5 HỌC KỲ TƯƠNG TÁC -->
+        <div id="flow-tab-interactive" class="p-4 sm:p-8 space-y-5 sm:space-y-6">
+          <!-- Thanh công cụ tìm kiếm & lọc học kỳ -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 bg-brand-bg p-3.5 sm:p-4 rounded-2xl border border-slate-200/80">
+            <!-- Bộ lọc học kỳ -->
+            <div class="flex flex-wrap items-center gap-1.5" id="semester-filters">
+              <button onclick="filterSemester('all')" data-sem="all" class="sem-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-navy-950 text-brand-sky transition cursor-pointer">
+                Tất cả (5 HK)
+              </button>
+              <button onclick="filterSemester('1')" data-sem="1" class="sem-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-brand-blue/10 transition cursor-pointer">
+                HK 1 (17 TC)
+              </button>
+              <button onclick="filterSemester('2')" data-sem="2" class="sem-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-brand-blue/10 transition cursor-pointer">
+                HK 2 (18 TC)
+              </button>
+              <button onclick="filterSemester('3')" data-sem="3" class="sem-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-brand-blue/10 transition cursor-pointer">
+                HK 3 (18 TC)
+              </button>
+              <button onclick="filterSemester('4')" data-sem="4" class="sem-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-brand-blue/10 transition cursor-pointer">
+                HK 4 (18 TC)
+              </button>
+              <button onclick="filterSemester('5')" data-sem="5" class="sem-btn px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-brand-blue/10 transition cursor-pointer">
+                HK 5 (16 TC)
+              </button>
+            </div>
+
+            <!-- Ô tìm kiếm môn học -->
+            <div class="relative w-full lg:w-72 shrink-0">
+              <input
+                type="text"
+                id="course-search-input"
+                oninput="renderCurriculum()"
+                placeholder="Tìm tên môn hoặc mã MH..."
+                class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+          </div>
+
+          <!-- Container hiển thị các học kỳ & học phần -->
+          <div id="curriculum-container" class="space-y-5 sm:space-y-6"></div>
+        </div>
+
+        <!-- TAB 2: ẢNH LƯU ĐỒ ĐÀO TẠO GỐC -->
+        <div id="flow-tab-image" class="hidden p-4 sm:p-8 bg-slate-50/70">
+          <div class="max-w-5xl mx-auto">
+            <div class="group rounded-2xl overflow-hidden border-2 border-brand-cyan/40 bg-white shadow-md">
+              <img
+                src="https://lh3.googleusercontent.com/d/1OJ1qlfyAnL2LVpNZnUgc4MbFZi14dowO"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1OJ1qlfyAnL2LVpNZnUgc4MbFZi14dowO&sz=w1600';"
+                alt="Lưu đồ đào tạo ngành Công nghệ thông tin (Ứng dụng phần mềm) Khóa 26CDTHPM"
+                onclick="openLightbox('https://lh3.googleusercontent.com/d/1OJ1qlfyAnL2LVpNZnUgc4MbFZi14dowO', '1OJ1qlfyAnL2LVpNZnUgc4MbFZi14dowO', 'Lưu đồ đào tạo ngành CNTT (Ứng dụng phần mềm) — Mã ngành 6480202 (Khóa 26CDTHPM)')"
+                class="w-full h-auto object-contain cursor-zoom-in transition duration-300 group-hover:scale-[1.005]"
+              />
+            </div>
+            <p class="mt-3 text-center text-xs sm:text-sm text-slate-500">
+              Nhấn trực tiếp vào ảnh để phóng to xem chi tiết
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MỤC 3: GIỜ HỌC ==================== -->
+    <section id="gio-hoc" class="scroll-mt-24">
+      <div class="bg-white rounded-3xl shadow-card border border-slate-200/80 overflow-hidden">
+        <!-- Tiêu đề phân khu -->
+        <div class="p-5 sm:p-8 border-b border-slate-100 flex items-center gap-3.5 sm:gap-4">
+          <div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-brand-blue/10 border border-brand-blue/20 p-2 flex items-center justify-center shrink-0">
+            <img
+              src="https://lh3.googleusercontent.com/d/195E9a-8nWAc1jzcrc2A6IgyX5y9qXw19"
+              onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=195E9a-8nWAc1jzcrc2A6IgyX5y9qXw19&sz=w400';"
+              alt="Giờ học"
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div>
+            <h2 class="font-display font-extrabold text-lg sm:text-2xl text-navy-950">Thời Gian Học Tập</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Bảng quy định khung giờ học Lý thuyết và Thực hành theo các ca học
+            </p>
+          </div>
+        </div>
+
+        <!-- Khung hiển thị ảnh giờ học -->
+        <div class="p-4 sm:p-8 bg-slate-50/70">
+          <div class="max-w-4xl mx-auto">
+            <div class="group rounded-2xl overflow-hidden border-2 border-brand-blue/25 bg-white shadow-md">
+              <img
+                src="https://lh3.googleusercontent.com/d/1QWwk8rSelGiWJWdHDxcrY2ZmupmlwkSk"
+                onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1QWwk8rSelGiWJWdHDxcrY2ZmupmlwkSk&sz=w1600';"
+                alt="Bảng thời gian học tập"
+                onclick="openLightbox('https://lh3.googleusercontent.com/d/1QWwk8rSelGiWJWdHDxcrY2ZmupmlwkSk', '1QWwk8rSelGiWJWdHDxcrY2ZmupmlwkSk', 'Thời Gian Học Tập')"
+                class="w-full h-auto object-contain cursor-zoom-in transition duration-300 group-hover:scale-[1.005]"
+              />
+            </div>
+            <p class="mt-3 text-center text-xs sm:text-sm text-slate-500">
+              Nhấn trực tiếp vào ảnh để phóng to xem chi tiết
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 3. FOOTER NAVY CÔNG NGHỆ (CHỨA THÔNG TIN CỐ VẤN HỌC TẬP) ==================== -->
+  <footer class="tech-grid-bg text-white border-t border-brand-sky/25 mt-10 sm:mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9 sm:py-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+        <!-- Khối Thông tin Cố vấn học tập -->
+        <div
+          onclick="openContactModal()"
+          role="button"
+          tabindex="0"
+          onkeydown="if(event.key==='Enter'||event.key===' ') openContactModal()"
+          class="group w-full md:w-auto flex items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl glass-dark hover:border-brand-cyan transition cursor-pointer"
+        >
+          <!-- Ô vuông bo góc xanh dương chứa logo tròn -->
+          <div class="w-14 h-14 sm:w-[72px] sm:h-[72px] rounded-2xl bg-gradient-to-br from-brand-blue to-brand-deep border border-brand-sky/50 p-2 flex items-center justify-center shrink-0 shadow-neon-sm group-hover:scale-105 transition">
+            <img
+              src="https://lh3.googleusercontent.com/d/1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U"
+              onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U&sz=w400';"
+              alt="GV. Công Hiện Ví"
+              class="w-full h-full object-contain rounded-full"
+            />
+          </div>
+
+          <!-- Thông tin giảng viên -->
+          <div class="min-w-0">
+            <div class="font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider text-brand-cyan">
+              CỐ VẤN HỌC TẬP
+            </div>
+            <div class="font-display font-extrabold text-lg sm:text-2xl text-white mt-0.5 group-hover:text-brand-sky transition truncate">
+              GV. Công Hiện Ví
+            </div>
+            <div class="text-xs sm:text-sm text-brand-silver mt-0.5">
+              Khoa Công nghệ thông tin
+            </div>
+          </div>
+        </div>
+
+        <!-- Nút mở popup liên hệ giảng viên & thông tin lớp -->
+        <div class="w-full md:w-auto flex flex-col items-center md:items-end text-center md:text-right gap-3">
+          <span class="px-3.5 py-1.5 rounded-full glass-dark text-xs font-extrabold tracking-wider text-brand-sky uppercase">
+            Lớp 26CDTHPM01_CS2
+          </span>
+          <button
+            onclick="openContactModal()"
+            class="w-full sm:w-auto justify-center inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-blue hover:bg-brand-cyan text-white hover:text-navy-950 font-bold text-xs sm:text-sm shadow-neon-sm transition cursor-pointer"
+          >
+            <img
+              src="https://lh3.googleusercontent.com/d/1oXlqmTdqgtTuDkYvX51EB8lbFFQxz8qY"
+              onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg';"
+              alt="Zalo"
+              class="w-4 h-4 rounded-full"
+            />
+            <span>Liên hệ giảng viên (SĐT / Zalo / Email)</span>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-brand-silver/60 text-center sm:text-left">
+        <span>© 2026 Cổng Thông Tin Cố Vấn Học Tập — Lớp 26CDTHPM01_CS2</span>
+        <span>Khoa Công nghệ thông tin</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL LIGHTBOX PHÓNG TO ẢNH ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-navy-950/92 backdrop-blur-md flex flex-col">
+    <!-- Thanh công cụ trên cùng -->
+    <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-white/10 text-white">
+      <div class="min-w-0 pr-4">
+        <h3 id="lightbox-title" class="font-display font-bold text-sm sm:text-base truncate text-brand-sky">Xem ảnh chi tiết</h3>
+        <p class="text-[11px] text-brand-silver/70">Nhấp trực tiếp vào ảnh để phóng to hoặc thu nhỏ</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="closeLightbox()" aria-label="Đóng xem ảnh" class="p-2 rounded-xl bg-white/10 hover:bg-rose-600 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Vùng chứa ảnh có thể cuộn khi phóng to -->
+    <div id="lightbox-viewport" onclick="if(event.target===this) closeLightbox()" class="flex-1 overflow-auto flex items-center justify-center p-4 sm:p-8">
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Ảnh phóng to"
+        onclick="toggleLightboxZoom()"
+        class="max-w-full max-h-[82vh] object-contain rounded-xl shadow-2xl transition-transform duration-200 cursor-zoom-in bg-white"
+      />
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DANH SÁCH LỚP 26CDTHPM01_CS2 ==================== -->
+  <div id="class-list-modal" onclick="if(event.target===this) closeClassListModal()" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Header Popup -->
+      <div class="px-4 sm:px-6 py-4 sm:py-5 bg-navy-950 text-white flex items-center justify-between gap-3 border-b border-brand-sky/20">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="font-display font-extrabold text-base sm:text-xl text-white truncate">Danh Sách Lớp 26CDTHPM01_CS2</h3>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand-cyan/20 text-brand-sky border border-brand-sky/30 shrink-0">12 SV</span>
+          </div>
+          <p class="text-xs text-brand-silver mt-0.5 truncate">Khoa Công nghệ thông tin • Ngành Ứng dụng phần mềm</p>
+        </div>
+        <button onclick="closeClassListModal()" aria-label="Đóng danh sách lớp" class="p-2 rounded-xl bg-white/10 hover:bg-rose-600 text-white transition cursor-pointer shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Thanh tìm kiếm sinh viên -->
+      <div class="px-4 sm:px-6 py-3 bg-brand-bg border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="relative flex-1">
+          <input
+            type="text"
+            id="student-search-input"
+            oninput="renderStudentList()"
+            placeholder="Tìm theo MSSV hoặc Họ và tên sinh viên..."
+            class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm focus:outline-none focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20"
+          />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <div id="student-count-label" class="text-xs font-bold text-slate-600 shrink-0">
+          Hiển thị: 12 / 12 sinh viên
+        </div>
+      </div>
+
+      <!-- Bảng danh sách sinh viên -->
+      <div class="overflow-y-auto overflow-x-auto flex-1">
+        <table class="w-full text-left border-collapse">
+          <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="px-3 sm:px-6 py-3 font-bold w-12 sm:w-16 text-center">STT</th>
+              <th class="px-3 sm:px-4 py-3 font-bold w-36 sm:w-40">MSSV</th>
+              <th class="px-3 sm:px-6 py-3 font-bold">Họ và tên sinh viên</th>
+            </tr>
+          </thead>
+          <tbody id="student-list-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+
+      <!-- Footer Popup -->
+      <div class="px-4 sm:px-6 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <span class="text-[11px] sm:text-xs text-slate-500">Nhấn nút chép cạnh MSSV để sao chép nhanh</span>
+        <button onclick="closeClassListModal()" class="px-4 py-2 rounded-xl bg-navy-950 hover:bg-brand-blue text-white text-xs font-bold transition cursor-pointer shrink-0">
+          Đóng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL LIÊN HỆ CỐ VẤN HỌC TẬP ==================== -->
+  <div id="contact-modal" onclick="if(event.target===this) closeContactModal()" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-7 shadow-2xl border border-slate-200 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeContactModal()" aria-label="Đóng hộp thoại" class="absolute top-4 right-4 p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="flex items-center gap-3.5 mb-5 pr-8">
+        <div class="w-12 h-12 rounded-2xl bg-navy-950 p-2 flex items-center justify-center shrink-0">
+          <img
+            src="https://lh3.googleusercontent.com/d/1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U"
+            onerror="this.onerror=null;this.src='https://drive.google.com/thumbnail?id=1vRtg18kQ5a2Sinnm4JFs-iCe3gOfR_5U&sz=w400';"
+            alt="Logo"
+            class="w-full h-full object-contain rounded-full"
+          />
+        </div>
+        <div>
+          <span class="text-xs font-bold text-brand-blue uppercase tracking-wider">Liên hệ Cố vấn học tập</span>
+          <h3 class="font-display font-extrabold text-lg text-navy-950">GV. Công Hiện Ví</h3>
+        </div>
+      </div>
+
+      <div class="space-y-3 mb-5">
+        <!-- Điện thoại -->
+        <div class="p-3.5 rounded-2xl bg-brand-bg border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500">Số điện thoại di động</div>
+            <div class="font-mono font-bold text-navy-950 text-base">0767 821 219</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="tel:0767821219" class="px-3 py-1.5 rounded-xl bg-brand-blue hover:bg-brand-deep text-white text-xs font-bold transition">Gọi</a>
+            <button onclick="copyToClipboard('0767821219', this)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-navy-950 text-xs font-bold transition cursor-pointer">Chép</button>
+          </div>
+        </div>
+
+        <!-- Zalo -->
+        <div class="p-3.5 rounded-2xl bg-brand-bg border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500">Zalo cá nhân</div>
+            <div class="font-mono font-bold text-brand-blue text-sm">zalo.me/84767821219</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <a href="http://zalo.me/84767821219" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-brand-blue hover:bg-brand-deep text-white text-xs font-bold transition">Mở Zalo</a>
+            <button onclick="copyToClipboard('http://zalo.me/84767821219', this)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-navy-950 text-xs font-bold transition cursor-pointer">Chép</button>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="p-3.5 rounded-2xl bg-brand-bg border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-semibold text-slate-500">Email học vụ</div>
+            <div class="font-mono font-bold text-navy-950 text-sm truncate">conghienvi@gmail.com</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <a href="mailto:conghienvi@gmail.com" class="px-3 py-1.5 rounded-xl bg-navy-950 hover:bg-navy-800 text-white text-xs font-bold transition">Gửi mail</a>
+            <button onclick="copyToClipboard('conghienvi@gmail.com', this)" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-navy-950 text-xs font-bold transition cursor-pointer">Chép</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+        <strong>Lưu ý khi nhắn tin:</strong> Vui lòng ghi rõ <em>[26CDTHPM01_CS2] - Họ tên - MSSV</em> để thầy hỗ trợ nhanh nhất.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT XỬ LÝ TƯƠNG TÁC ==================== -->
+  <script>
+    // 1. DỮ LIỆU LƯU ĐỒ ĐÀO TẠO 26CDTHPM (MÃ NGÀNH: 6480202 - 5 HỌC KỲ - 87 TÍN CHỈ)
+    const CURRICULUM_DATA = [
+      {
+        semester: 1,
+        title: "Học kỳ 1",
+        totalCredits: 17,
+        note: "Kiến thức đại cương & Nhập môn lập trình",
+        courses: [
+          { code: "MH3012601", name: "Lập trình cơ bản", credits: 3, lt: 1, th: 2, type: "Chuyên ngành" },
+          { code: "MH3108103", name: "Pháp luật", credits: 2, lt: 2, th: 0, type: "Đại cương" },
+          { code: "MH3101260", name: "Tin học", credits: 3, lt: 1, th: 2, type: "Cơ sở ngành" },
+          { code: "MH3109105", name: "Giáo dục thể chất", credits: 2, lt: 0, th: 2, type: "Đại cương" },
+          { code: "MH3108021", name: "Giáo dục Chính trị", credits: 5, lt: 5, th: 0, type: "Đại cương" },
+          { code: "MH3107260", name: "Tiếng Anh 1", credits: 2, lt: 0, th: 2, type: "Đại cương" }
+        ]
+      },
+      {
+        semester: 2,
+        title: "Học kỳ 2",
+        totalCredits: 18,
+        note: "Nền tảng hệ thống máy tính, mạng & dữ liệu",
+        courses: [
+          { code: "MH3109022", name: "Giáo dục Quốc phòng và an ninh", credits: 3, lt: 1, th: 2, type: "Đại cương" },
+          { code: "MH3012600", name: "Mạng máy tính", credits: 4, lt: 3, th: 1, type: "Cơ sở ngành" },
+          { code: "MH3012651", name: "Cấu trúc dữ liệu", credits: 3, lt: 1, th: 2, type: "Chuyên ngành" },
+          { code: "MH3012650", name: "Cơ sở dữ liệu", credits: 3, lt: 1, th: 2, type: "Chuyên ngành" },
+          { code: "MD3012603", name: "Lắp ráp và cài đặt máy tính", credits: 3, lt: 1, th: 2, type: "Cơ sở ngành" },
+          { code: "MH3107261", name: "Tiếng Anh 2", credits: 2, lt: 0, th: 2, type: "Đại cương" }
+        ]
+      },
+      {
+        semester: 3,
+        title: "Học kỳ 3",
+        totalCredits: 18,
+        note: "Phát triển phần mềm đa nền tảng cơ bản (Web, Windows, Mobile, Python)",
+        courses: [
+          { code: "MH3012652", name: "Xuất bản Web", credits: 4, lt: 2, th: 2, type: "Chuyên ngành" },
+          { code: "MH3012653", name: "Lập trình hướng đối tượng", credits: 3, lt: 1, th: 2, type: "Chuyên ngành" },
+          { code: "MH3012656", name: "Hệ quản trị cơ sở dữ liệu", credits: 3, lt: 1, th: 2, type: "Chuyên ngành" },
+          { code: "MD3012613", name: "Lập trình Windows cơ bản", credits: 3, lt: 1, th: 2, type: "Chuyên ngành" },
+          { code: "MH3012657", name: "Lập trình trên thiết bị di động cơ bản", credits: 3, lt: 2, th: 1, type: "Chuyên ngành" },
+          { code: "MH3012638", name: "Lập trình Python cơ bản", credits: 2, lt: 1, th: 1, type: "Chuyên ngành" }
+        ]
+      },
+      {
+        semester: 4,
+        title: "Học kỳ 4",
+        totalCredits: 18,
+        note: "Kỹ thuật lập trình nâng cao & Phân tích thiết kế hệ thống",
+        courses: [
+          { code: "MH3012660", name: "Xây dựng ứng dụng với ASP.NET", credits: 4, lt: 2, th: 2, type: "Chuyên ngành" },
+          { code: "MH3012655", name: "Phân tích và thiết kế hệ thống thông tin", credits: 3, lt: 2, th: 1, type: "Chuyên ngành" },
+          { code: "MH3012659", name: "Lập trình Windows nâng cao", credits: 3, lt: 1, th: 2, type: "Chuyên ngành" },
+          { code: "MH3012658", name: "Lập trình trên thiết bị di động nâng cao", credits: 3, lt: 2, th: 1, type: "Chuyên ngành" },
+          { code: "MD3012639", name: "Lập trình Python nâng cao", credits: 2, lt: 1, th: 1, type: "Chuyên ngành" },
+          { code: "MH3012654", name: "Lập trình PHP và MySQL cơ bản", credits: 3, lt: 2, th: 1, type: "Chuyên ngành" }
+        ]
+      },
+      {
+        semester: 5,
+        title: "Học kỳ 5",
+        totalCredits: 16,
+        note: "Thực tập doanh nghiệp, Khóa luận tốt nghiệp & Học phần tự chọn",
+        courses: [
+          { code: "MD3012664", name: "Thực tập tốt nghiệp", credits: 8, lt: 0, th: 8, type: "Tốt nghiệp" },
+          { code: "MD3012663", name: "Khóa luận tốt nghiệp (hoặc học 2 môn thay thế: Xây dựng phần mềm quản lý MD3012668 [3 TC] + Phát triển ứng dụng trên thiết bị di động MD3012669 [2 TC])", credits: 5, lt: 0, th: 5, type: "Tốt nghiệp" },
+          { code: "TỰ CHỌN", name: "Môn tự chọn (Chọn 1 trong 3: Lập trình mạng MD3012666 [3 TC], Lập trình PHP và MySQL nâng cao MD3012665 [3 TC], Thương mại điện tử MD3012667 [3 TC])", credits: 3, lt: 1, th: 2, type: "Tự chọn" }
+        ]
+      }
+    ];
+
+    // 2. DỮ LIỆU DANH SÁCH LỚP 26CDTHPM01_CS2 (12 SINH VIÊN)
+    const CLASS_STUDENTS = [
+      { mssv: "2630130007", name: "Nguyễn Hoài An" },
+      { mssv: "2630130003", name: "Trần Hoài Bảo" },
+      { mssv: "2630130016", name: "Nguyễn Ngọc Mạnh Cường" },
+      { mssv: "2630130029", name: "Đoàn Sơn Lâm" },
+      { mssv: "2630130018", name: "Nguyễn Hoàng Phi Long" },
+      { mssv: "2630130031", name: "Nguyễn Thị Kim Ngân" },
+      { mssv: "2630130004", name: "Võ Dương Nam Phong" },
+      { mssv: "2630130012", name: "Trần Minh Thái" },
+      { mssv: "2630130006", name: "Nguyễn Thành Thông" },
+      { mssv: "2630130011", name: "Trần Minh Thông" },
+      { mssv: "2630130019", name: "Bùi Trần Cẩm Tiên" },
+      { mssv: "2630130015", name: "Trần Trí Vĩnh" }
+    ];
+
+    let activeSemester = 'all';
+
+    // Render bảng học phần theo bộ lọc & tìm kiếm
+    function renderCurriculum() {
+      const container = document.getElementById('curriculum-container');
+      const keyword = (document.getElementById('course-search-input').value || '').trim().toLowerCase();
+      container.innerHTML = '';
+
+      let totalMatchedCourses = 0;
+
+      CURRICULUM_DATA.forEach(sem => {
+        if (activeSemester !== 'all' && String(sem.semester) !== activeSemester) return;
+
+        const filteredCourses = sem.courses.filter(c =>
+          c.name.toLowerCase().includes(keyword) ||
+          c.code.toLowerCase().includes(keyword) ||
+          c.type.toLowerCase().includes(keyword)
+        );
+
+        if (filteredCourses.length === 0) return;
+        totalMatchedCourses += filteredCourses.length;
+
+        const badgeColor = {
+          'Đại cương': 'bg-slate-100 text-slate-700 border-slate-200',
+          'Cơ sở ngành': 'bg-sky-50 text-sky-700 border-sky-200',
+          'Chuyên ngành': 'bg-brand-blue/10 text-brand-blue border-brand-blue/20',
+          'Tốt nghiệp': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          'Tự chọn': 'bg-amber-50 text-amber-700 border-amber-200',
+        };
+
+        const rowsHtml = filteredCourses.map(course => `
+          <tr class="hover:bg-brand-bg/80 transition">
+            <td class="px-4 py-3 font-mono text-xs font-bold text-brand-deep whitespace-nowrap">${course.code}</td>
+            <td class="px-4 py-3 text-xs sm:text-sm font-semibold text-navy-950">${course.name}</td>
+            <td class="px-4 py-3 text-center whitespace-nowrap">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-navy-950 text-brand-sky font-display font-extrabold text-xs">
+                ${course.credits}
+              </span>
+            </td>
+            <td class="px-4 py-3 text-center font-mono text-xs text-slate-600 whitespace-nowrap">
+              <span class="font-bold text-navy-950">${course.lt}</span> LT • <span class="font-bold text-brand-blue">${course.th}</span> TH
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap hidden sm:table-cell">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${badgeColor[course.type] || badgeColor['Chuyên ngành']}">
+                ${course.type}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+
+        const block = document.createElement('div');
+        block.className = 'rounded-2xl border border-slate-200 overflow-hidden bg-white';
+        block.innerHTML = `
+          <div class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 px-5 py-3.5 text-white flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-xl bg-brand-cyan text-navy-950 font-display font-extrabold text-xs sm:text-sm">
+                ${sem.title.toUpperCase()}
+              </span>
+              <span class="text-xs sm:text-sm text-brand-silver font-medium">${sem.note}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold text-brand-sky">
+              Tổng cộng: <span class="text-white text-base">${sem.totalCredits}</span> Tín chỉ
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                  <th class="px-4 py-2.5 font-bold">Mã học phần</th>
+                  <th class="px-4 py-2.5 font-bold">Tên học phần</th>
+                  <th class="px-4 py-2.5 font-bold text-center">Số TC</th>
+                  <th class="px-4 py-2.5 font-bold text-center">Phân bổ (LT, TH)</th>
+                  <th class="px-4 py-2.5 font-bold text-right hidden sm:table-cell">Khối kiến thức</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        `;
+        container.appendChild(block);
+      });
+
+      if (totalMatchedCourses === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50">
+            <p class="text-sm font-bold text-navy-950">Không tìm thấy học phần phù hợp với từ khóa "${keyword}"</p>
+            <p class="text-xs text-slate-500 mt-1">Thử tìm với từ khóa khác hoặc chọn "Tất cả (5 HK)".</p>
+          </div>
+        `;
+      }
+    }
+
+    function filterSemester(sem) {
+      activeSemester = sem;
+      document.querySelectorAll('.sem-btn').forEach(btn => {
+        if (btn.getAttribute('data-sem') === sem) {
+          btn.className = 'sem-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-brand-sky transition cursor-pointer';
+        } else {
+          btn.className = 'sem-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 hover:bg-brand-blue/10 transition cursor-pointer';
+        }
+      });
+      renderCurriculum();
+    }
+
+    // Chuyển Tab Lưu đồ đào tạo
+    function switchFlowTab(tab) {
+      const interEl = document.getElementById('flow-tab-interactive');
+      const imageEl = document.getElementById('flow-tab-image');
+      const btnInter = document.getElementById('btn-tab-flow-interactive');
+      const btnImage = document.getElementById('btn-tab-flow-image');
+
+      if (tab === 'interactive') {
+        interEl.classList.remove('hidden');
+        imageEl.classList.add('hidden');
+        btnInter.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-blue text-white shadow-sm transition cursor-pointer';
+        btnImage.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-950 transition cursor-pointer';
+      } else {
+        interEl.classList.add('hidden');
+        imageEl.classList.remove('hidden');
+        btnImage.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-blue text-white shadow-sm transition cursor-pointer';
+        btnInter.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-navy-950 transition cursor-pointer';
+      }
+    }
+
+    // 3. XỬ LÝ POPUP DANH SÁCH LỚP
+    function renderStudentList() {
+      const tbody = document.getElementById('student-list-tbody');
+      const countLabel = document.getElementById('student-count-label');
+      const keyword = (document.getElementById('student-search-input').value || '').trim().toLowerCase();
+
+      const filtered = CLASS_STUDENTS.filter(sv =>
+        sv.mssv.toLowerCase().includes(keyword) ||
+        sv.name.toLowerCase().includes(keyword)
+      );
+
+      countLabel.textContent = `Hiển thị: ${filtered.length} / ${CLASS_STUDENTS.length} sinh viên`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="3" class="px-6 py-8 text-center text-slate-500">
+              Không tìm thấy sinh viên phù hợp với từ khóa "<strong>${keyword}</strong>"
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((sv, idx) => `
+        <tr class="hover:bg-brand-bg/80 transition">
+          <td class="px-6 py-3 text-center font-semibold text-slate-500">${idx + 1}</td>
+          <td class="px-4 py-3 font-mono font-bold text-brand-deep whitespace-nowrap">
+            <div class="inline-flex items-center gap-2">
+              <span>${sv.mssv}</span>
+              <button
+                type="button"
+                onclick="copyToClipboard('${sv.mssv}', this)"
+                class="px-2 py-0.5 rounded-md bg-slate-100 hover:bg-brand-blue hover:text-white text-[10px] font-sans font-bold text-slate-600 transition cursor-pointer"
+              >
+                Chép
+              </button>
+            </div>
+          </td>
+          <td class="px-6 py-3 font-semibold text-navy-950">${sv.name}</td>
+        </tr>
+      `).join('');
+    }
+
+    function openClassListModal() {
+      renderStudentList();
+      document.getElementById('class-list-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeClassListModal() {
+      document.getElementById('class-list-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 4. LIGHTBOX PHÓNG TO ẢNH TOÀN MÀN HÌNH
+    let isZoomed = false;
+
+    function openLightbox(primaryUrl, fileId, title) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const titleEl = document.getElementById('lightbox-title');
+
+      isZoomed = false;
+      img.style.transform = 'scale(1)';
+      img.classList.remove('cursor-zoom-out');
+      img.classList.add('cursor-zoom-in');
+
+      titleEl.textContent = title;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = `https://drive.google.com/thumbnail?id=${fileId}&sz=w2000`;
+      };
+      img.src = primaryUrl;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function toggleLightboxZoom() {
+      const img = document.getElementById('lightbox-img');
+      isZoomed = !isZoomed;
+
+      if (isZoomed) {
+        img.style.transform = 'scale(1.6)';
+        img.style.transformOrigin = 'top center';
+        img.classList.remove('cursor-zoom-in');
+        img.classList.add('cursor-zoom-out');
+      } else {
+        img.style.transform = 'scale(1)';
+        img.classList.remove('cursor-zoom-out');
+        img.classList.add('cursor-zoom-in');
+      }
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // 5. MODAL LIÊN HỆ & SAO CHÉP (Dùng document.execCommand('copy') an toàn trong iframe)
+    function openContactModal() {
+      document.getElementById('contact-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeContactModal() {
+      document.getElementById('contact-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function copyToClipboard(text, btnEl) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const originalText = btnEl.textContent;
+        btnEl.textContent = 'Đã chép ✓';
+        btnEl.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+        setTimeout(() => {
+          btnEl.textContent = originalText;
+          btnEl.classList.remove('bg-emerald-600', 'text-white', 'border-emerald-600');
+        }, 1800);
+      } catch (err) {
+        console.error('Không thể sao chép:', err);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // 6. MENU MOBILE
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    // Đóng modal khi nhấn phím ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeLightbox();
+        closeContactModal();
+        closeClassListModal();
+      }
+    });
+
+    // Khởi chạy khi tải trang
+    renderCurriculum();
+    renderStudentList();
+  </script>
+</body>
+</html>
